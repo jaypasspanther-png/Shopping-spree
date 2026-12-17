@@ -193,7 +193,7 @@ export const MobileBottomNav: React.FC<{
         type="button"
         onClick={onOpenAddItem}
         aria-label="Add Shopping Item"
-        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-black font-semibold px-4 py-3.5 shadow-[0_8px_28px_rgba(212,175,55,0.45)] hover:brightness-110 active:scale-95 transition-transform min-h-[48px] min-w-[48px]"
+        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#FFD700] text-black font-semibold px-4 py-3.5 shadow-[0_8px_28px_rgba(212,175,55,0.45)] hover:brightness-110 active:scale-95 transition-transform min-h-[48px] min-w-[48px]"
       >
         <Plus className="w-5 h-5" />
         <span className="hidden sm:inline text-xs font-bold tracking-wide">Add Item</span>
@@ -201,7 +201,7 @@ export const MobileBottomNav: React.FC<{
 
       {/* Mobile Bottom Tab Bar */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-16 bg-black/95 backdrop-blur-md border-t border-[var(--border-subtle)] grid grid-cols-5 items-center px-1"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 min-h-16 pb-[env(safe-area-inset-bottom)] bg-black/95 backdrop-blur-md border-t border-[var(--border-subtle)] grid grid-cols-5 items-center px-1"
         aria-label="Mobile Navigation"
       >
         {tabs.map((tab) => {

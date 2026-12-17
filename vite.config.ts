@@ -12,17 +12,29 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: [
+          'favicon.ico',
+          'icon.svg',
+          'apple-touch-icon.png',
+          'pwa-192x192.png',
+          'pwa-512x512.png',
+          'pwa-maskable-512x512.png',
+          'robots.txt',
+          'sitemap.xml',
+        ],
         manifest: {
           id: '/',
-          name: 'JAY TECH INNOVATION — NYATI MOTORS',
+          name: 'JAY Tech Innovations - Nyati Motors Shopping List',
           short_name: 'JAY EMPIRE',
-          description: 'Building my empire, one dream at a time. Personal shopping, savings, dream house, and luxury garage tracker.',
+          description: 'JAY Tech Innovations - Luxury House, Car and Shopping Planner by Nyati Motors',
           theme_color: '#000000',
           background_color: '#000000',
           display: 'standalone',
+          orientation: 'any',
           start_url: '/',
           scope: '/',
+          categories: ['shopping', 'finance', 'lifestyle'],
+          prefer_related_applications: false,
           icons: [
             {
               src: '/pwa-192x192.png',
