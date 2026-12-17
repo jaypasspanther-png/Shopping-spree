@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-theme="classic-gold"] {
+    --bg-canvas: #000000;
+    --bg-surface: #111111;
+    --bg-elevated: #181713;
+    --bg-glass: rgba(17, 17, 17, 0.84);
+    --border-subtle: rgba(212, 175, 55, 0.24);
+    --border-strong: rgba(255, 215, 0, 0.5);
+    --accent-gold: #D4AF37;
+    --accent-bright: #FFD700;
+    --accent-muted: #9E822A;
+    --text-primary: #F7F1E3;
+    --text-secondary: #C5BA9F;
+    --text-muted: #8C826B;
+    --emerald-deep: #1B5E20;
+    --emerald-surface: rgba(27, 94, 32, 0.28);
+    --emerald-border: rgba(74, 222, 128, 0.35);
+    --emerald-text: #86EFAC;
+    --shadow-glow: 0 0 28px rgba(212, 175, 55, 0.14);
+  }
+
+  [data-theme="royal-black"] {
+    --bg-canvas: #040406;
+    --bg-surface: #0D0E12;
+    --bg-elevated: #15171E;
+    --bg-glass: rgba(13, 14, 18, 0.88);
+    --border-subtle: rgba(200, 162, 72, 0.22);
+    --border-strong: rgba(229, 193, 88, 0.45);
+    --accent-gold: #C8A248;
+    --accent-bright: #F3D179;
+    --accent-muted: #8B7133;
+    --text-primary: #F4F2ED;
+    --text-secondary: #B9B4A8;
+    --text-muted: #7F7A6F;
+    --emerald-deep: #1B5E20;
+    --emerald-surface: rgba(27, 94, 32, 0.3);
+    --emerald-border: rgba(74, 222, 128, 0.32);
+    --emerald-text: #86EFAC;
+    --shadow-glow: 0 0 24px rgba(200, 162, 72, 0.11);
+  }
+
+  [data-theme="diamond-luxury"] {
+    --bg-canvas: #08090D;
+    --bg-surface: #12141C;
+    --bg-elevated: #1A1D28;
+    --bg-glass: rgba(18, 20, 28, 0.86);
+    --border-subtle: rgba(226, 207, 146, 0.26);
+    --border-strong: rgba(255, 240, 185, 0.52);
+    --accent-gold: #E2CF92;
+    --accent-bright: #FFF1B8;
+    --accent-muted: #9D916D;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --emerald-deep: #1B5E20;
+    --emerald-surface: rgba(27, 94, 32, 0.28);
+    --emerald-border: rgba(110, 231, 183, 0.36);
+    --emerald-text: #A7F3D0;
+    --shadow-glow: 0 0 32px rgba(226, 207, 146, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.marble-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.12), transparent 65%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.88) 45%, var(--bg-canvas) 100%),
+    url("/src/assets/images/nero_marquina_marble_1797512670385.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+.luxury-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glow);
+}
+
+.luxury-card-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.luxury-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 32px rgba(212, 175, 55, 0.18);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    115deg,
+    #b68d23 0%,
+    #ffd700 28%,
+    #fff3b0 48%,
+    #d4af37 70%,
+    #ffd700 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes bullPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 215, 0, 0.72));
+    transform: translateY(-2px);
+  }
+}
+
+.bull-emblem-animate {
+  animation: bullPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes celebratePop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+.celebrate-banner {
+  animation: celebratePop 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .bull-emblem-animate,
+  .celebrate-banner {
+    animation: none;
+  }
+  .luxury-card-hover:hover {
+    transform: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.32);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.55);
+}
